@@ -1,0 +1,316 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    --color-success: var(--success);
+    --color-info: var(--info);
+    --color-warning: var(--warning);
+    --color-danger: var(--danger);
+    --color-neutral: var(--neutral);
+    --color-cancelled: var(--cancelled);
+}
+
+:root {
+    --background: #F4F6F9;
+    --foreground: #0F172A;
+    --card: #FFFFFF;
+    --card-foreground: #0F172A;
+    --popover: #FFFFFF;
+    --popover-foreground: #0F172A;
+    --primary: #1E3A8A;
+    --primary-foreground: #FFFFFF;
+    --secondary: #2563EB;
+    --secondary-foreground: #FFFFFF;
+    --muted: #F4F6F9;
+    --muted-foreground: #6B7280;
+    --accent: #2563EB;
+    --accent-foreground: #0F172A;
+    --destructive: #B91C1C;
+    --destructive-foreground: #FFFFFF;
+    --border: #E5E7EB;
+    --input: #FFFFFF;
+    --ring: #1E3A8A;
+    --chart-1: #1E3A8A;
+    --chart-2: #2563EB;
+    --chart-3: #1D4ED8;
+    --chart-4: #15803D;
+    --chart-5: #F59E0B;
+    --radius: 0.5rem;
+    --sidebar: #0F172A;
+    --sidebar-foreground: #FFFFFF;
+    --sidebar-primary: #1E3A8A;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #2563EB;
+    --sidebar-accent-foreground: #FFFFFF;
+    --sidebar-border: #E5E7EB;
+    --sidebar-ring: #1E3A8A;
+
+    /* Moon Theme Variables */
+    --moon-light: #FFF8E1;        /* Light moon background */
+    --moon-green: #E8F5E8;        /* Green moon background */
+    --moon-pink: #FCE4EC;         /* Pink moon background */
+    --moon-professional: #F3E5F5; /* Professional funky moon */
+    --moon-corporate-blue: #1E3A8A; /* Corporate cool blue */
+    --moon-white: #FFFFFF;        /* White text on dark backgrounds */
+
+    /* Status Badge Colors */
+    --status-present: #10B981;    /* Green for present */
+    --status-absent: #EF4444;     /* Red for absent */
+    --status-late: #F59E0B;       /* Yellow for late */
+    --status-pending: #6B7280;    /* Gray for pending */
+
+    --success: #15803D;
+    --info: #2563EB;
+    --warning: #F59E0B;
+    --danger: #B91C1C;
+    --neutral: #6B7280;
+    --cancelled: #374151;
+}
+
+.dark {
+    --background: #0F172A;
+    --foreground: #FFFFFF;
+    --card: #1E293B;
+    --card-foreground: #FFFFFF;
+    --popover: #1E293B;
+    --popover-foreground: #FFFFFF;
+    --primary: #2563EB;
+    --primary-foreground: #FFFFFF;
+    --secondary: #1D4ED8;
+    --secondary-foreground: #FFFFFF;
+    --muted: #374151;
+    --muted-foreground: #9CA3AF;
+    --accent: #1D4ED8;
+    --accent-foreground: #FFFFFF;
+    --destructive: #B91C1C;
+    --destructive-foreground: #FFFFFF;
+    --border: #374151;
+    --input: #374151;
+    --ring: #2563EB;
+    --chart-1: #2563EB;
+    --chart-2: #1D4ED8;
+    --chart-3: #1E3A8A;
+    --chart-4: #15803D;
+    --chart-5: #F59E0B;
+    --sidebar: #0F172A;
+    --sidebar-foreground: #FFFFFF;
+    --sidebar-primary: #2563EB;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #1D4ED8;
+    --sidebar-accent-foreground: #FFFFFF;
+    --sidebar-border: #374151;
+    --sidebar-ring: #2563EB;
+
+    /* Moon Theme Variables - Dark Mode */
+    --moon-light: #2D3748;        /* Darker light moon */
+    --moon-green: #1A365D;        /* Darker green moon */
+    --moon-pink: #2D1B3D;         /* Darker pink moon */
+    --moon-professional: #2D1B69; /* Darker professional moon */
+    --moon-corporate-blue: #2563EB; /* Keep corporate blue */
+    --moon-white: #FFFFFF;        /* White text */
+
+    /* Status Badge Colors - Dark Mode */
+    --status-present: #10B981;    /* Keep green for present */
+    --status-absent: #EF4444;     /* Keep red for absent */
+    --status-late: #F59E0B;       /* Keep yellow for late */
+    --status-pending: #9CA3AF;    /* Lighter gray for pending */
+
+    --success: #15803D;
+    --info: #2563EB;
+    --warning: #F59E0B;
+    --danger: #B91C1C;
+    --neutral: #9CA3AF;
+    --cancelled: #6B7280;
+}
+
+@layer utilities {
+    .bg-size-200 {
+        background-size: 200% 200%;
+    }
+    .bg-pos-0 {
+        background-position: 0% 50%;
+    }
+    .bg-pos-100 {
+        background-position: 100% 50%;
+    }
+
+    /* Moon Theme Backgrounds */
+    .bg-moon-light {
+        background-color: var(--moon-light);
+        color: var(--moon-white);
+    }
+
+    .bg-moon-green {
+        background-color: var(--moon-green);
+    }
+
+    .bg-moon-pink {
+        background-color: var(--moon-pink);
+        border: 1px solid rgba(255, 107, 53, 0.2);
+        border-radius: var(--radius);
+    }
+
+    .bg-moon-professional {
+        background: linear-gradient(135deg, var(--moon-professional) 0%, rgba(255, 255, 255, 0.1) 100%);
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        border-radius: var(--radius);
+        position: relative;
+    }
+
+    .bg-moon-professional::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+        border-radius: var(--radius);
+        pointer-events: none;
+    }
+
+    /* Corporate Cool Blue Buttons */
+    .btn-corporate-blue {
+        background-color: var(--moon-corporate-blue);
+        color: white;
+        border: none;
+        border-radius: var(--radius);
+        padding: 0.5rem 1rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+
+    .btn-corporate-blue:hover {
+        background-color: color-mix(in srgb, var(--moon-corporate-blue) 90%, black);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+    }
+
+    /* Status Badge Colors */
+    .badge-present {
+        background-color: var(--status-present);
+        color: white;
+    }
+
+    .badge-absent {
+        background-color: var(--status-absent);
+        color: white;
+    }
+
+    .badge-late {
+        background-color: var(--status-late);
+        color: black;
+    }
+
+    .badge-pending {
+        background-color: var(--status-pending);
+        color: white;
+    }
+
+    /* Sidebar Light Moon */
+    .sidebar-light-moon {
+        background-color: var(--moon-light);
+        color: var(--foreground);
+        border-right: 1px solid rgba(255, 248, 225, 0.3);
+    }
+
+    .sidebar-light-moon .text-white {
+        color: var(--foreground) !important;
+    }
+
+    /* Main Content Green Moon */
+    .main-content-green-moon {
+        background-color: var(--moon-green);
+        min-height: 100vh;
+    }
+
+    /* Headers Pink Moon */
+    .header-pink-moon {
+        background-color: var(--moon-pink);
+        border-bottom: 2px solid rgba(252, 228, 236, 0.5);
+        border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    /* Navigation Professional Moon */
+    .nav-professional-moon {
+        background: linear-gradient(135deg, var(--moon-professional) 0%, rgba(255, 255, 255, 0.05) 100%);
+        border: 1px solid rgba(139, 92, 246, 0.2);
+        border-radius: var(--radius);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .nav-professional-moon::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+        animation: professional-moon-shine 8s ease-in-out infinite;
+    }
+
+    @keyframes professional-moon-shine {
+        0%, 100% { opacity: 0; transform: scale(0.8); }
+        50% { opacity: 0.3; transform: scale(1.2); }
+    }
+}
